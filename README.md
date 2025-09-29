@@ -1,0 +1,1 @@
+MAT6230 Lie group and Lie algebra is one of the most interesting courses in CUHKSZ. It is taught by Professor Huang, a specialist in represetation theory. The note I upload is a record of our meeting every week.
