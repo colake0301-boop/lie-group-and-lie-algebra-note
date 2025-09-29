@@ -1,0 +1,251 @@
+%================================
+% note-setup-borderless.tex
+% fenglielie@qq.com 2025-07-10
+%================================
+\documentclass{article}
+\usepackage{amsmath,amsthm,amsfonts,amssymb}
+\usepackage{mathtools}
+\usepackage{mathrsfs}
+\usepackage{bm}
+\usepackage{extarrows}
+\usepackage[a4paper, margin=1in]{geometry}
+\usepackage{float}
+\usepackage{indentfirst}
+\usepackage{anyfontsize}
+\usepackage{booktabs,multirow,multicol}
+\usepackage[shortlabels,inline]{enumitem}
+\usepackage{appendix}
+
+\usepackage[dvipsnames]{xcolor}
+\usepackage{graphicx}
+\graphicspath{
+    {./figure/}{./figures/}{./image/}{./images/}{./graphic/}{./graphics/}{./picture/}{./pictures/}
+}
+\usepackage{subcaption}
+
+\usepackage[ruled,linesnumbered,noline]{algorithm2e}
+\usepackage{listings}
+\lstdefinestyle{simpleStyle}{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    keywordstyle=\color{blue},
+    identifierstyle=\color{black},
+    stringstyle=\color{violet},
+    commentstyle=\color[RGB]{34,139,34},
+    showstringspaces=false,
+    numbers=left,
+    numbersep=2em,
+    numberstyle=\footnotesize,
+    frame=single,
+    framesep=1em,
+}
+\lstset{style=simpleStyle}
+
+\usepackage[colorlinks=true,linkcolor=,urlcolor=magenta,citecolor=violet]{hyperref}
+
+\renewcommand*{\proofname}{\normalfont\bfseries Proof}
+
+\usepackage{thmtools}
+
+%% define environments
+
+\declaretheorem[style=plain, name=Theorem, numbered=yes, numberwithin=section]{theorem}
+\declaretheorem[style=plain, name=Theorem, numbered=no]{theorem*}
+
+\declaretheorem[style=plain, name=Proposition, numbered=yes, sibling=theorem]{proposition}
+\declaretheorem[style=plain, name=Proposition, numbered=no]{proposition*}
+
+\declaretheorem[style=plain, name=Corollary, numbered=yes, sibling=theorem]{corollary}
+\declaretheorem[style=plain, name=Corollary, numbered=no]{corollary*}
+
+\declaretheorem[style=plain, name=Lemma, numbered=yes, sibling=theorem]{lemma}
+\declaretheorem[style=plain, name=Lemma, numbered=no]{lemma*}
+
+\declaretheorem[style=plain, name=Claim, numbered=yes, sibling=theorem]{claim}
+\declaretheorem[style=plain, name=Claim, numbered=no]{claim*}
+
+\declaretheorem[style=definition, name=Definition, numbered=yes, numberwithin=section]{definition}
+\declaretheorem[style=definition, name=Definition, numbered=no]{definition*}
+
+\declaretheorem[style=definition, name=Example, numbered=yes, numberwithin=section]{example}
+\declaretheorem[style=definition, name=Example, numbered=no]{example*}
+
+\declaretheorem[style=definition, name=Problem, numbered=yes, numberwithin=section]{problem}
+\declaretheorem[style=definition, name=Problem, numbered=no]{problem*}
+
+\declaretheorem[style=remark, name=Remark, numbered=yes, numberwithin=section]{remark}
+\declaretheorem[style=remark, name=Remark, numbered=no]{remark*}
+
+\declaretheorem[style=remark, name=Note, numbered=yes, numberwithin=section]{note}
+\declaretheorem[style=remark, name=Note, numbered=no]{note*}
+
+\declaretheoremstyle[headfont=\bfseries, bodyfont=\normalfont, spaceabove=3pt, spacebelow=3pt, qed=\ensuremath{\square}]{solutionstyle}
+
+\declaretheorem[style=solutionstyle, name=Solution, numbered=yes, numberwithin=section]{solution}
+\declaretheorem[style=solutionstyle, name=Solution, numbered=no]{solution*}
+
+\usepackage[most]{tcolorbox}
+
+\newcommand{\newtcbenvironment}[2]{
+    \tcolorboxenvironment{#1}{#2, enhanced, breakable, sharp corners, boxrule=0pt, colframe=white}
+    \tcolorboxenvironment{#1*}{#2, enhanced, breakable, rounded corners, boxrule=0pt, colframe=white}
+}
+
+%% define styles
+
+\newtcbenvironment{theorem}{colframe=RoyalPurple, colback=RoyalPurple!8}
+\newtcbenvironment{proposition}{colframe=RoyalPurple, colback=RoyalPurple!8}
+\newtcbenvironment{corollary}{colframe=NavyBlue, colback=SkyBlue!8}
+\newtcbenvironment{lemma}{colframe=NavyBlue, colback=SkyBlue!8}
+\newtcbenvironment{claim}{colframe=NavyBlue, colback=SkyBlue!8}
+
+\newtcbenvironment{definition}{colframe=ForestGreen, colback=ForestGreen!5}
+\newtcbenvironment{example}{colframe=RawSienna, colback=RawSienna!5}
+\newtcbenvironment{problem}{colframe=WildStrawberry!30, colback=WildStrawberry!5}
+
+\newtheorem{homework}{Homework}
+
+%define short cut notation
+\newcommand{\g}{\mathfrak{g}}
+\newcommand{\h}{\mathfrak{h}}
+
+\title{MAT6230 Lie group and Lie algebra}
+\author{Zihan Ke}
+
+\begin{document}
+\maketitle
+
+This note my first trial of taking notes using latex in class. The notes will faithfully record the lecture of Professor Huang. Also some 
+supplementary details will be added according to his book on lie group and lie algebra. The course is divided into three groups, finite group, Lie group and Lie algebras,compact lie group.
+Each part will contain the structure theory, representation theory and application.then there is a one to one correspondece between the irreducible represention of G and conjugacy class of G.
+    \[\{irreduvible representation\}\leftrightarrow \{conjugacy class of G\}\]
+
+\section{Lec1}
+we would start by proving a interesting theorem about "isometry", and introduce the notion of semi-direct product.
+\begin{theorem}
+    \[\operatorname{Isom}(\mathbb{R}^n)\equiv O(n) \ltimes \mathbb{R}^n\]
+\end{theorem}
+\begin{proof}
+    \begin{itemize}
+        \item Without loss of generosity, we can assume $\psi$ preserves the origin
+        \item We only have to prove that that the isometry preseres the origin is exactly orthogal transformation.i.e $\operatorname{Isom_0}(\mathbb{R}^n) \equiv O(n)$
+        \item show that $\psi$ preserves the inner product (hint: use the poloriztion identity)
+        \item and then we can conclude that $\psi$ is a linear transformation
+        \item and hence we can conclude that $\psi$ is an orthognal transformation, and then we 're done that any isometry can be written as the composition of a rotation and a transformation
+    \end{itemize}
+\end{proof}
+ \begin{homework}
+    Try to complete the ditails of the above proof.
+ \end{homework}
+
+
+\begin{theorem}[The main theorem of representation theory for finite groups]
+    Let G be a finite group,
+    \begin{enumerate}
+        \item then there is a one to one correspondece between the irreducible represention of G and conjugacy class of G.
+    \[\text{\{irreduvible representation\}}\leftrightarrow \text{\{conjugacy classes of G\}}\] more precisely, there is a one to one correspondence between characters of the irrep and the characteristic functions
+    \[\text{\{characters of the irreo rep\}}\leftrightarrow \text{\{characterteristic function on the conjugacy class\}}\]
+    \item $\sum d_i^2 = |G|$
+    \item $d_i||G|$ (a number theoretic theorem)
+    \end{enumerate}
+\end{theorem}
+
+\begin{remark}
+    We will prove the theorem next class. In fact, we will do the scketch of othe proof and the reamider is left as homework.
+\end{remark}
+
+\begin{definition}
+    Quaternions, Orthognal group, synplectic group and Unitary group
+\end{definition}
+
+\begin{remark}
+    Orthognal group, symplectic group and Unitary group covers most examples of lie group.
+\end{remark}
+
+\begin{theorem}[Frobenius thoerem]
+    Any division algebra over $\mathbb{R}$ is isomorphic to $\mathbb{R,C,H}$
+  
+\end{theorem}
+
+\begin{proof}
+    We will not prove this theorem in this class
+\end{proof}
+
+\section{Lec2}
+
+\begin{definition}[character]
+    Let $(\pi, V)$ be a representation of $G$. The \emph{character} $\chi_\pi$ associated to $(\pi, V)$ is the function
+    \[
+    \chi_\pi(g) = \operatorname{Tr}(\pi(g)), \quad \forall g \in G,
+    \]
+    where $\operatorname{Tr}$ denotes the trace of the linear operator $\pi(g)$ on $V$.
+\end{definition}
+Note that the trace of a linear operator is independent of the choice of basis, so the character is well-defined.
+\begin{remark}[review for linear algebra]
+    $\{e_1,\cdots,e_n\}$ then $\pi(g) \{e_1,\cdots, e_n\}=\{e_1,\cdots,e_n\}A$, also for anothrer basis 
+    $\{epsilon_1,\cdots,\epsilon_n\}$, we have $\pi(g)\{\epsilon_1,\cdots,\epsilon_n\}=\{\epsilon_1,\cdots,\epsilon_n\}B$, and $B=P^{-1}AP$, where $P$ is the transition matrix from basis e to basis epsilon.
+    substitute it we get $B=PAP^{-1}$, and we have $\operatorname{Tr}(B)=\operatorname{Tr}(A)$.
+\end{remark}
+\begin{homework}
+    Facts on characters
+\begin{itemize}
+    \item $\chi(gxg^{-1})=\chi(x)$
+    \item $\chi(e)=\operatorname{dim}V$
+    \item the direct sum of $\chi$ is the sum of $\chi$
+    \item as for the tensor product, it should be the product (also try to prove the spectrum theorem)
+    \item for the dual rep, it is just the complex conjucgate.
+    
+\end{itemize}
+\section{lec3}
+\end{homework}
+\begin{homework}
+    Let $(\pi,V)$ and $(\sigma,W)$ be two representatons of G, Then $V\cong W$ if and only if they have the same character.
+\end{homework}
+
+\begin{proof}(proof of the main theorem)
+\begin{enumerate}
+    \item For the first one, read the book
+    \item Consider the group algebra$\mathbb{C}[G]$, and the regular representation from the group algebra to group algebra
+    now conisder how we cam decompose the regular represemtation to the irreducible ones,(Read the book and understande the proof)
+    \item it is not proved in the book, but it is also good to know this fact.
+\end{enumerate}    
+\end{proof}
+
+\section{Lec4}
+We do not have time to deal with the applicaton of the finite representaton theory(chap3) now we go straight to the theory of lie algebra.
+\begin{definition}
+    A Lie algebra $\g$ is a vector space over $\mathbb{F}$ with a bilinear map
+    $\g \times \g \to \g $ (called bracket)
+    \begin{itemize}
+        \item $[X,X]=0$
+        \item The Jacobi identity
+    \end{itemize}
+\end{definition}
+\begin{remark}
+    The Jacobi identity is related to the associativity of the Lie group.
+\end{remark}
+\begin{example}
+    Now we provide some important examples of lie algebra.
+    \begin{itemize}
+        \item $gl(V)$
+        \item $Sp(2n,\mathbb{F})=\{A | AJ+AJ^T \}$ where 
+        $J=\begin{pmatrix}
+            0 & I \\
+            -I & 0 
+        \end{pmatrix}$
+        \item The compact lie algebra
+        \item $u(n),o(n),so(n)$ (it is better to define them in terms of language of matrices)
+    \end{itemize}
+\end{example}
+
+\begin{definition}
+    nipoltent and solvalbe
+    \begin{itemize}
+        \item $[\g,\g], [[\g,\g],\g]$ stirctly upper triangular matrices
+        \item $[\g,\g],[[\g,\g],[\g,\g]]$ 
+    \end{itemize}
+\end{definition}
+\begin{theorem}
+
+\end{theorem}
+\end{document}
