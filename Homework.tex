@@ -1,0 +1,185 @@
+\documentclass[12pt, a4paper, oneside]{article}
+\usepackage{amsmath, amsthm, amssymb, bm, color, framed, graphicx, hyperref, mathrsfs}
+\usepackage{tikz-cd}
+
+\title{\textbf{Homework}}
+\author{Cola}
+\date{\today}
+\linespread{1.5}
+\definecolor{shadecolor}{RGB}{241, 241, 255}
+\newcounter{problemname}
+
+% Problem environment
+\newenvironment{problem}
+  {\begin{shaded}\stepcounter{problemname}\par\noindent\textbf{Problem \arabic{problemname}. }\newline}
+  {\end{shaded}\par}
+
+% Solution environment
+\newenvironment{solution}
+  {\par\noindent\textbf{Solution. }\newline}
+  {\par}
+
+
+% Note environment
+\newenvironment{note}
+  {\par\noindent\textbf{Note for Problem \arabic{problemname}. }\newline}
+  {\par}
+
+%Definition environment
+\newtheorem*{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+
+\begin{document}
+
+\maketitle
+\section{Due 1}
+\begin{problem}
+   Prove that $\text{Isom}(\mathbb{R}^n) \cong O(n) \ltimes \mathbb{R}^n$.
+\end{problem}
+
+\begin{solution}
+   It is clear that if $\varphi = Ax + b$ with $A \in O(n)$ and $b \in \mathbb{R}^n$, then $\varphi \in \text{Isom}(\mathbb{R}^n)$. It suffices to show that for any $\varphi \in \text{Isom}(\mathbb{R}^n)$, we have $\varphi = Ax + b$ for some $A \in O(n)$ and $b \in \mathbb{R}^n$.
+
+\noindent\textbf{Step 1:} 
+Assume $\varphi(0) = 0$. (Otherwise, take $\tilde{\varphi}(x) = \varphi(x) - \varphi(0)$.) Now it suffices to show that $\varphi \in O(n)$.
+
+\noindent\textbf{Step 2:} 
+$\varphi$ preserves the inner product. Since $\varphi$ preserves distance, we have:
+\[
+\langle x, y \rangle = \frac{1}{2} \left( \langle x, x \rangle + \langle y, y \rangle - \langle x - y, x - y \rangle \right).
+\]
+Then,
+\[
+\begin{aligned}
+\langle \varphi(x), \varphi(y) \rangle &= \frac{1}{2} \left( \langle \varphi(x), \varphi(x) \rangle + \langle \varphi(y), \varphi(y) \rangle - \langle \varphi(x) - \varphi(y), \varphi(x) - \varphi(y) \rangle \right) \\
+&= \frac{1}{2} \left( \langle x, x \rangle + \langle y, y \rangle - \langle x - y, x - y \rangle \right) \\
+&= \langle x, y \rangle.
+\end{aligned}
+\]
+The second equality holds because $\varphi$ preserves distance.
+
+\noindent\textbf{Step 3:} 
+$\varphi$ is a linear transformation. Pick an orthonormal basis $\{e_1, e_2, \dots, e_n\}$. Then $\{\varphi(e_1), \dots, \varphi(e_n)\}$ is also an orthonormal basis. Now define $\hat{\varphi}$ as:
+\[
+\hat{\varphi}(\nu) = \sum_i \nu^i \varphi(e_i), \quad \text{for } \nu = \sum_i \nu^i e_i.
+\]
+It suffices to show that $\varphi = \hat{\varphi}$. In fact,
+\[
+\langle \varphi(\nu), \varphi(e_i) \rangle = \langle \nu, e_i \rangle = \nu^i = \langle \hat{\varphi}(\nu), \varphi(e_i) \rangle,
+\]
+which means $\varphi(\nu)$ and $\hat{\varphi}(\nu)$ have the same projection on the orthonormal basis $\{\varphi(e_1), \dots, \varphi(e_n)\}$.
+
+\noindent\textbf{Step 4:} 
+Since $\varphi$ is a linear transformation that preserves the inner product, we have $\varphi \in O(n)$. In general, we have $\varphi = Ax + b$.
+\end{solution}
+
+
+\begin{note}
+    One can find presise definition for the semi-direct product.Anyway, the isometry group is the prototype for the definition of  semi-direct product.
+\end{note}
+
+
+\begin{problem}
+\vspace{-2.5em} % reduce extra space
+\begin{definition}
+Let $G$ be a finite group. $(\pi, V)$ is a representation. The character $\chi_V: G \longrightarrow \mathbb{C}$ is defined by
+\[
+\chi_V(g) = \operatorname{trace}(\pi(g)).
+\]
+\end{definition}
+
+\begin{proposition}
+Let $\chi_V$ be the character of a representation $(\pi, V)$ of a finite group $G$. Then:
+\begin{enumerate}
+\item[(i)] $\chi_V(e) = \dim V$.
+\item[(ii)] $\chi_V(g) = \chi_V(h g h^{-1})$ for all $g, h \in G$, i.e., $\chi_V$ is a class function.
+\item[(iii)] $\chi_{V^*}(g) = \overline{\chi_V(g)}$ for all $g \in G$.
+\item[(iv)] If $\chi_{V'}$ is the character of another representation $(\pi', V')$, then the character of $(\pi \oplus \pi', V \oplus V')$ is $\chi_V + \chi_{V'}$.
+\item[(v)] The character of $(\pi \otimes \pi', V \otimes V')$ is $\chi_V \cdot \chi_{V'}$.
+\end{enumerate}
+\end{proposition}
+\end{problem}
+
+\begin{solution}
+  \noindent\textbf{Proof of (i):}
+Trivial since $\pi(e) = \text{id}_V$ and $\operatorname{trace}(\text{id}_V) = \dim V$.
+
+\noindent\textbf{Proof of (ii):}
+\[
+\chi_V(h g h^{-1}) = \operatorname{trace}(\pi(h g h^{-1})) = \operatorname{trace}(\pi(h) \pi(g) \pi(h)^{-1}) = \operatorname{trace}(\pi(g)) = \chi_V(g).
+\]
+
+\noindent\textbf{Proof of (iii):}
+Let $\{e_1, \dots, e_n\}$ be a basis of $V$ and $\{\varphi_1, \dots, \varphi_n\}$ be the dual basis. Suppose
+\[
+\pi(g^{-1}) e_k = \sum_j a_{jk} e_j,
+\]
+then the matrix of $\pi(g^{-1})$ is $A = (a_{jk})$. Now consider the dual representation $\pi^*$:
+\[
+\pi^*(g)(\varphi_i) = \sum_j b_{ji} \varphi_j.
+\]
+Then,
+\[
+\pi^*(g)(\varphi_i)(e_k) = \varphi_i(\pi(g^{-1}) e_k) = \varphi_i\left(\sum_j a_{jk} e_j\right) = a_{ik}.
+\]
+On the other hand,
+\[
+\pi^*(g)(\varphi_i)(e_k) = \left(\sum_j b_{ji} \varphi_j\right)(e_k) = b_{ki}.
+\]
+Hence, $b_{ki} = a_{ik}$, so the matrix of $\pi^*(g)$ is $B = A^\top$. Therefore,
+\[
+\chi_{V^*}(g) = \operatorname{trace}(\pi^*(g)) = \operatorname{trace}(\pi(g^{-1})^\top) = \operatorname{trace}(\pi(g^{-1})) = \chi_V(g^{-1}).
+\]
+Since the representation is unitary (by our choice of inner product), we have $\pi(g^{-1}) = \pi(g)^{-1} = \pi(g)^*$, so
+\[
+\chi_V(g^{-1}) = \overline{\chi_V(g)}.
+\]
+Thus, $\chi_{V^*}(g) = \overline{\chi_V(g)}$.
+
+\noindent\textbf{Proof of (iv):}
+Obvious by writing down the matrix representation: the matrix of $\pi \oplus \pi'$ is block diagonal, so its trace is the sum of the traces.
+
+\noindent\textbf{Proof of (v):}
+Let $\lambda_i$ be the eigenvalues of $\pi(g)$ on $V$ and $\lambda_j'$ be the eigenvalues of $\pi'(g)$ on $V'$. Then the eigenvalues of $\pi \otimes \pi'(g)$ on $V \otimes V'$ are $\lambda_i \lambda_j'$. Hence,
+\[
+\chi_{V \otimes V'}(g) = \sum_{i,j} \lambda_i \lambda_j' = \left(\sum_i \lambda_i\right) \left(\sum_j \lambda_j'\right) = \chi_V(g) \cdot \chi_{V'}(g).
+\]
+\end{solution}
+
+\begin{problem}
+  Let $(\pi, V)$ and $(\sigma, W)$ be two finite dimensional representations of $G$. Then
+\[
+V \cong W \iff \chi_V = \chi_W.
+\]
+\end{problem}
+
+\begin{solution}
+  \noindent\textbf{Proof of "$\Rightarrow$":}
+Assume $V \cong W$. Then there exists an isomorphism $T: V \to W$ such that the following diagram commutes for all $g \in G$:
+\[
+\begin{tikzcd}
+V \arrow[r, "\pi(g)"] \arrow[d, "T"'] & V \arrow[d, "T"] \\
+W \arrow[r, "\sigma(g)"'] & W
+\end{tikzcd}
+\]
+That is, $T \circ \pi(g) = \sigma(g) \circ T$, or equivalently, $\pi(g) = T^{-1} \sigma(g) T$. Then
+\[
+\chi_V(g) = \operatorname{trace}(\pi(g)) = \operatorname{trace}(T^{-1} \sigma(g) T) = \operatorname{trace}(\sigma(g)) = \chi_W(g).
+\]
+
+\noindent\textbf{Proof of "$\Leftarrow$":}
+We use the fact that any finite dimensional representation decomposes as a direct sum of irreducible representations. Write
+\[
+V \cong \bigoplus_{i} n_i V_i, \quad W \cong \bigoplus_{i} m_i V_i,
+\]
+where the $V_i$ are the distinct irreducible representations. Then
+\[
+\chi_V = \sum_i n_i \chi_i, \quad \chi_W = \sum_i m_i \chi_i,
+\]
+where $\chi_i$ is the character of $V_i$. By the orthogonality of irreducible characters, we have
+\[
+n_i = \langle \chi_V, \chi_i \rangle, \quad m_i = \langle \chi_W, \chi_i \rangle.
+\]
+If $\chi_V = \chi_W$, then $n_i = m_i$ for all $i$, so $V \cong W$.
+\end{solution}
+\end{document}
