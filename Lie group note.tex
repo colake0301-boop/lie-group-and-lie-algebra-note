@@ -195,7 +195,7 @@ Note that the trace of a linear operator is independent of the choice of basis, 
     \item for the dual rep, it is just the complex conjucgate.
     
 \end{itemize}
-\section{lec3}
+\section{Lec3}
 \end{homework}
 \begin{homework}
     Let $(\pi,V)$ and $(\sigma,W)$ be two representatons of G, Then $V\cong W$ if and only if they have the same character.
@@ -237,14 +237,138 @@ We do not have time to deal with the applicaton of the finite representaton theo
     \end{itemize}
 \end{example}
 
-\begin{definition}
-    nipoltent and solvalbe
-    \begin{itemize}
-        \item $[\g,\g], [[\g,\g],\g]$ stirctly upper triangular matrices
-        \item $[\g,\g],[[\g,\g],[\g,\g]]$ 
-    \end{itemize}
-\end{definition}
-\begin{theorem}
+\begin{definition}[Nilpotent and Solvable Lie Algebras]
+Let $\mathfrak{g}$ be a Lie algebra.
+\begin{itemize}
+    \item The \textbf{lower central series} is defined by $\mathcal{C}^0(\mathfrak{g}) = \mathfrak{g}$ and $\mathcal{C}^{k+1}(\mathfrak{g}) = [\mathfrak{g}, \mathcal{C}^k(\mathfrak{g})]$ for $k \ge 0$. This gives the series:
+    $$ \mathfrak{g} \supseteq [\mathfrak{g},\mathfrak{g}] \supseteq [\mathfrak{g},[\mathfrak{g},\mathfrak{g}]] \supseteq \dots $$
+    We say $\mathfrak{g}$ is \textbf{nilpotent} if this series terminates, i.e., $\mathcal{C}^n(\mathfrak{g}) = \{0\}$ for some $n$.
 
+    \item The \textbf{derived series} is defined by $\mathcal{D}^0(\mathfrak{g}) = \mathfrak{g}$ and $\mathcal{D}^{k+1}(\mathfrak{g}) = [\mathcal{D}^k(\mathfrak{g}), \mathcal{D}^k(\mathfrak{g})]$ for $k \ge 0$. This gives the series:
+    $$ \mathfrak{g} \supseteq [\mathfrak{g},\mathfrak{g}] \supseteq [[\mathfrak{g},\mathfrak{g}],[\mathfrak{g},\mathfrak{g}]] \supseteq \dots $$
+    We say $\mathfrak{g}$ is \textbf{solvable} if this series terminates, i.e., $\mathcal{D}^n(\mathfrak{g}) = \{0\}$ for some $n$.
+\end{itemize}
+\end{definition}
+
+\begin{remark}
+    It is obvious that every term in the lower central series contaitn the conuterpart of the derived series, hence nilpotent $\implies$ solvable, but the converse is not true.
+\end{remark}
+
+\begin{example}[A Solvable, but not Nilpotent, Lie Algebra]
+A standard example is the Lie algebra $\mathfrak{g}$ of all $2 \times 2$ upper triangular matrices over a field $\mathbb{K}$.
+$$ \mathfrak{g} = \left\{ \begin{pmatrix} a & b \\ 0 & c \end{pmatrix} : a, b, c \in \mathbb{K} \right\} $$
+Since there are three independent entries, the dimension of this vector space is 3. A natural basis for $\mathfrak{g}$ is:
+$$ E_{11} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}, \quad E_{12} = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \quad E_{22} = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} $$
+The non-zero commutation relations between basis elements are:
+$$ [E_{11}, E_{12}] = E_{12}, \quad [E_{22}, E_{12}] = -E_{12}, \quad [E_{11}, E_{22}] = 0 $$
+
+\paragraph{Solvability:} We compute the derived series.
+\begin{itemize}
+    \item $\mathcal{D}^0(\mathfrak{g}) = \mathfrak{g} = \text{span}\{E_{11}, E_{12}, E_{22}\}$.
+    \item $\mathcal{D}^1(\mathfrak{g}) = [\mathfrak{g}, \mathfrak{g}]$. This is spanned by the commutators of the basis vectors, so $\mathcal{D}^1(\mathfrak{g}) = \text{span}\{E_{12}\}$.
+    \item $\mathcal{D}^2(\mathfrak{g}) = [\mathcal{D}^1(\mathfrak{g}), \mathcal{D}^1(\mathfrak{g})] = [\text{span}\{E_{12}\}, \text{span}\{E_{12}\}] = \{0\}$, since $[E_{12}, E_{12}] = 0$.
+\end{itemize}
+The derived series terminates at the zero ideal, so $\mathfrak{g}$ is \textbf{solvable}.
+
+\paragraph{Nilpotency:} We compute the lower central series.
+\begin{itemize}
+    \item $\mathcal{C}^0(\mathfrak{g}) = \mathfrak{g}$.
+    \item $\mathcal{C}^1(\mathfrak{g}) = [\mathfrak{g}, \mathfrak{g}] = \text{span}\{E_{12}\}$.
+    \item $\mathcal{C}^2(\mathfrak{g}) = [\mathfrak{g}, \mathcal{C}^1(\mathfrak{g})] = [\text{span}\{E_{11}, E_{12}, E_{22}\}, \text{span}\{E_{12}\}]$. The resulting commutators, $[E_{11}, E_{12}]=E_{12}$ and $[E_{22}, E_{12}]=-E_{12}$, mean the span is still $\text{span}\{E_{12}\}$.
+\end{itemize}
+Since $\mathcal{C}^1(\mathfrak{g}) = \mathcal{C}^2(\mathfrak{g}) = \dots = \text{span}\{E_{12}\} \neq \{0\}$, the lower central series does not terminate at zero. Thus, $\mathfrak{g}$ is \textbf{not nilpotent}.
+\end{example}
+
+\begin{definition}[Simple Lie Algebra]
+A Lie algebra $\mathfrak{g}$ is called \textbf{simple} if it satisfies two conditions:
+\begin{enumerate}
+    \item It is non-abelian, i.e., $[\mathfrak{g}, \mathfrak{g}] \neq \{0\}$.
+    \item Its only ideals are the trivial ideal $\{0\}$ and $\mathfrak{g}$ itself.
+\end{enumerate}
+In other words, a simple Lie algebra has no proper, non-trivial ideals.
+\end{definition}
+
+\begin{example}
+    (Examples of Lie algebra) \\
+\begin{enumerate}
+    
+\item Up to isomorphism, there is a unique nonabelian Lie algebra $\mathfrak{g}$ with a basis $\{x, y\}$ such that $[x, y] = y$. To show this, let $u, v$ be an arbitrary basis of $\mathfrak{g}$ and suppose that $[u, v] = au + bv$. We may assume that $b$ is nonzero. Set $x = \frac{1}{b}u$ and $y = au + bv$. Then we have
+\[
+[x, y] = \left[\frac{1}{b}u, au+bv\right] = [u,v] = au+bv = y.
+\]
+Clearly, $\mathfrak{g}$ is not simple.
+
+\item Let $\mathfrak{gl}(n, \mathbb{C})$ be the Lie algebra of all $n \times n$ complex matrices. Let $\mathfrak{sl}(n, \mathbb{C})$ be the subset of $\mathfrak{gl}(n, \mathbb{C})$ consisting of all the $n \times n$ complex matrices of trace 0. Then $\mathfrak{sl}(n, \mathbb{C})$ is an ideal of $\mathfrak{gl}(n, \mathbb{C})$. For if $A \in \mathfrak{sl}(n, \mathbb{C})$ and $B \in \mathfrak{gl}(n, \mathbb{C})$ we have
+\[
+\text{trace}\,[A, B] = \text{trace}\,(AB-BA) = \text{trace}\,AB - \text{trace}\,BA = 0
+\]
+since $\text{trace}\,AB = \text{trace}\,BA$ for any two $n \times n$ matrices. Hence $[A, B] \in \mathfrak{sl}(n, \mathbb{C})$. Thus $\mathfrak{gl}(n, \mathbb{C})$ is not simple.
+
+\item  The Lie algebra $\mathfrak{sl}(n, \mathbb{C})$ is a non-trivial simple Lie algebra when $n \ge 2$. To prove this we suppose that $\mathfrak{t}$ is a nonzero ideal and take a nonzero element $A = (a_{ij}) \in \mathfrak{t}$. Denote by $E_{ij}$ ($i \neq j$) the elementary matrix with the $(i, j)$-th entry equal to 1 and elsewhere equal to 0. Suppose that $a_{ji} \neq 0$ for some $i \neq j$, then
+\begin{align*}
+    [[A, E_{ij}], E_{ij}] &= [AE_{ij} - E_{ij}A, E_{ij}] \\
+    &= -2E_{ij}AE_{ij} \\
+    &= -2a_{ji}E_{ij}
+\end{align*}
+because $E_{ij}E_{ij}=0$ for $i \neq j$. If all the $a_{ij}=0$ for $i \neq j$, then $A$ is a diagonal matrix
+\[
+A = \begin{pmatrix}
+\lambda_1 & & 0 \\
+& \ddots & \\
+0 & & \lambda_n
+\end{pmatrix}
+\]
+with $\lambda_1 + \dots + \lambda_n = 0$ and
+\[
+[A, E_{ij}] = (\lambda_i - \lambda_j)E_{ij}.
+\]
+Hence $\mathfrak{t}$ contains some elementary matrix $E_{ij}$. By further bracketing by $E_{ij}$'s, we see that $\mathfrak{t}$ contains all the elements in $\mathfrak{sl}(n, \mathbb{C})$.
+
+\paragraph{Generating the full basis from a single element:}
+The final step is to show that if a non-zero ideal $\mathfrak{t}$ contains a single off-diagonal elementary matrix $E_{ij}$, it must contain all of $\mathfrak{sl}(n, \mathbb{C})$. This works because $\mathfrak{t}$ is closed under bracketing with \emph{any} element of $\mathfrak{sl}(n, \mathbb{C})$.
+
+\begin{enumerate}
+    \item \textbf{Generating all off-diagonal matrices:} We can generate any other off-diagonal matrix $E_{kl}$ from $E_{ij} \in \mathfrak{t}$ by using the commutator relation $[E_{ab}, E_{cd}] = \delta_{bc}E_{ad} - \delta_{da}E_{cb}$. For example, for any $k \neq i,j$:
+    \begin{itemize}
+        \item Change the second index: $[E_{ij}, E_{jk}] = E_{ik}$. Since $E_{ij} \in \mathfrak{t}$, the result $E_{ik}$ must also be in $\mathfrak{t}$.
+        \item Change the first index: $[E_{ki}, E_{ij}] = E_{kj}$. Since $E_{ij} \in \mathfrak{t}$, the result $E_{kj}$ must also be in $\mathfrak{t}$.
+    \end{itemize}
+    By repeatedly applying these operations, we can show that $\mathfrak{t}$ contains all off-diagonal matrices $E_{kl}$ (where $k \neq l$).
+
+    \item \textbf{Generating all diagonal matrices:} Since $\mathfrak{t}$ contains all off-diagonal matrices, it must contain both $E_{ij}$ and its "transpose" $E_{ji}$ for any $i \neq j$. Their bracket is also in $\mathfrak{t}$:
+    \[ [E_{ij}, E_{ji}] = E_{ii} - E_{jj} \]
+    These elements, for all pairs $i \neq j$, form a basis for the entire subspace of traceless diagonal matrices.
+\end{enumerate}
+Since $\mathfrak{t}$ contains a full basis for $\mathfrak{sl}(n, \mathbb{C})$ (all off-diagonal matrices and all traceless diagonal matrices), it follows that $\mathfrak{t} = \mathfrak{sl}(n, \mathbb{C})$. This completes the proof.
+
+\end{enumerate}
+\end{example}
+\section{Lec5}
+We want to classify all the simple lie algebras. To classify the all simple lie algebras, First we do the root space decompsition, and then we study the adjoint representation of the lie algebra, and then
+Let $\mathfrak{g}$ be a finite-dimensional Lie algebra over $\mathbb{C}$.
+
+\begin{definition}[Normalizer and Cartan Subalgebra]
+For any subalgebra $\mathfrak{h}$, we \textbf{define} $I(\mathfrak{h})$ by
+\[
+I(\mathfrak{h}) = \{x \in \mathfrak{g} \mid [x, y] \in \mathfrak{h} \text{ for all } y \in \mathfrak{h}\}.
+\]
+\textbf{It} is easy to check that $I(\mathfrak{h})$ is a subalgebra of $\mathfrak{g}$ containing $\mathfrak{h}$, and that $\mathfrak{h}$ is an \textbf{ideal} of $I(\mathfrak{h})$. Moreover, if $\mathfrak{t}$ is a subalgebra of $\mathfrak{g}$ and $\mathfrak{h}$ is an ideal of $\mathfrak{t}$, then $\mathfrak{t}$ is contained in $I(\mathfrak{h})$. Thus $I(\mathfrak{h})$ is the largest subalgebra of $\mathfrak{g}$ in which $\mathfrak{h}$ is an \textbf{ideal}. We call $I(\mathfrak{h})$ the \textbf{normalizer} of $\mathfrak{h}$.
+
+A subalgebra $\mathfrak{h}$ of $\mathfrak{g}$ is called a \textbf{Cartan subalgebra} if $\mathfrak{h}$ is nilpotent and $\mathfrak{h} = I(\mathfrak{h})$.
+\end{definition}
+
+We state without proof of the following theorem. 
+
+\begin{theorem}
+Every finite-dimensional Lie algebra over $\mathbb{C}$ has a Cartan subalgebra. Given any two Cartan subalgebras $\mathfrak{h}_1$ and $\mathfrak{h}_2$ of $\mathfrak{g}$, there exists an auto\textbf{morphism} $\phi$ of $\mathfrak{g}$ (i.e., an isomorphism of $\mathfrak{g}$ into itself) such that $\phi(\mathfrak{h}_1) = \mathfrak{h}_2$. \textbf{Moreover}, if $\mathfrak{g}$ is simple, then any Cartan subalgebra of $\mathfrak{g}$ is abelian.
 \end{theorem}
+
+\begin{example}
+Let $\mathfrak{g} = \mathfrak{sl}(n, \mathbb{C})$ and $\mathfrak{h}$ be the subalgebra of diagonal matrices in $\mathfrak{g}$. Then $\mathfrak{h}$ is a Cartan subalgebra of $\mathfrak{g}$.
+\end{example}
+
+\begin{homework}
+    Show that $sl_n(\mathbb{F})$ is simple, where $\mathbb{F}$
+ is of characteristic 0.
+\end{homework}
 \end{document}
