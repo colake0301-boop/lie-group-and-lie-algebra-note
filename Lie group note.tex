@@ -104,6 +104,7 @@
 \newtcbenvironment{problem}{colframe=WildStrawberry!30, colback=WildStrawberry!5}
 
 \newtheorem{homework}{Homework}
+\newtheorem*{homework*}{Homework}
 
 %define short cut notation
 \newcommand{\g}{\mathfrak{g}}
@@ -279,6 +280,31 @@ The derived series terminates at the zero ideal, so $\mathfrak{g}$ is \textbf{so
 Since $\mathcal{C}^1(\mathfrak{g}) = \mathcal{C}^2(\mathfrak{g}) = \dots = \text{span}\{E_{12}\} \neq \{0\}$, the lower central series does not terminate at zero. Thus, $\mathfrak{g}$ is \textbf{not nilpotent}.
 \end{example}
 
+Here we have a theroem that connects the nilpotent of a lie algebra and nilpotent as a linear transformation, the result is called the Engel's theorem.
+\begin{definition}
+A linear transformation \( T : V \to V \) is called \textbf{nilpotent} if \( T^n = 0 \) for some \( n > 0 \). An element \( x \) of a Lie algebra \( \mathfrak{g} \) is called \textbf{ad-nilpotent} if the adjoint map \( \operatorname{ad}(x) : \mathfrak{g} \to \mathfrak{g} \) is a nilpotent linear transformation.
+\end{definition}
+
+\begin{theorem}[Engel's Theorem]
+Let \( \mathfrak{g} \) be a finite-dimensional Lie algebra. The following are equivalent:
+\begin{enumerate}
+    \item \( \mathfrak{g} \) is a \textbf{nilpotent} Lie algebra (i.e., the lower central series terminates: \( \mathfrak{g}^n = 0 \) for some \( n \)).
+
+    \item Every element of \( \mathfrak{g} \) is \textbf{ad-nilpotent}.
+\end{enumerate}
+
+A crucial step in proving (2) \(\Rightarrow\) (1) is the following key lemma:
+
+\begin{theorem}[Engel's Theorem -- Technical Form]
+Let \( V \) be a finite-dimensional vector space and \( \mathfrak{g} \subset \mathfrak{gl}(V) \) be a Lie subalgebra such that every element \( x \in \mathfrak{g} \) is a nilpotent linear operator on \( V \). Then:
+\begin{enumerate}
+    \item[(a)] There exists a non-zero vector \( v \in V \) such that \( x(v) = 0 \) for all \( x \in \mathfrak{g} \).
+    \item[(b)] There exists a basis of \( V \) in which every element of \( \mathfrak{g} \) is represented by a strictly upper triangular matrix.
+\end{enumerate}
+\end{theorem}
+\end{theorem}
+
+
 \begin{definition}[Simple Lie Algebra]
 A Lie algebra $\mathfrak{g}$ is called \textbf{simple} if it satisfies two conditions:
 \begin{enumerate}
@@ -371,4 +397,201 @@ Let $\mathfrak{g} = \mathfrak{sl}(n, \mathbb{C})$ and $\mathfrak{h}$ be the suba
     Show that $sl_n(\mathbb{F})$ is simple, where $\mathbb{F}$
  is of characteristic 0.
 \end{homework}
+
+\section{Lec6}
+We are now going to state the main theorem in the structure theory of lie algebras.
+\begin{theorem}[Classification of Finite-Dimensional Simple Lie Algebras]
+Let $\mathfrak{g}$ be a finite-dimensional simple Lie algebra over an algebraically closed field of characteristic zero (e.g., $\mathbb{C}$).
+
+Then $\mathfrak{g}$ is isomorphic to one Lie algebra from the following list:
+\begin{enumerate}
+    \item \textbf{The four infinite families of classical Lie algebras:}
+    \begin{itemize}
+        \item $\mathfrak{a}_n = \mathfrak{sl}(n+1, \mathbb{C})$ for $n \ge 1$.
+        \item $\mathfrak{b}_n = \mathfrak{so}(2n+1, \mathbb{C})$ for $n \ge 2$.
+        \item $\mathfrak{c}_n = \mathfrak{sp}(2n, \mathbb{C})$ for $n \ge 3$.
+        \item $\mathfrak{d}_n = \mathfrak{so}(2n, \mathbb{C})$ for $n \ge 4$.
+    \end{itemize}
+    \item \textbf{The five exceptional Lie algebras:}
+    \begin{itemize}
+        \item $\mathfrak{g}_2$, of dimension 14.
+        \item $\mathfrak{f}_4$, of dimension 52.
+        \item $\mathfrak{e}_6$, of dimension 78.
+        \item $\mathfrak{e}_7$, of dimension 133.
+        \item $\mathfrak{e}_8$, of dimension 248.
+    \end{itemize}
+\end{enumerate}
+The integer $n$ is the \textbf{rank} of the Lie algebra. The restrictions on $n$ avoid isomorphisms between different families and degenerate (non-simple) cases.
+\end{theorem}
+
+\begin{theorem}
+Let $k$ be an algebraically closed field of characteristic zero. There is a one-to-one correspondence between the following three sets of objects, considered up to isomorphism:
+\begin{enumerate}
+    \item \textbf{Finite-dimensional simple Lie algebras} over $k$.
+    \item \textbf{Irreducible (reduced) root systems}.
+    \item \textbf{Connected Dynkin diagrams}.
+\end{enumerate}
+
+The correspondence is established as follows:
+\begin{itemize}
+    \item \textbf{From (1) to (2):} A simple Lie algebra $\mathfrak{g}$ has a Cartan subalgebra $\mathfrak{h}$. The associated root system $\Phi \subset \mathfrak{h}^*$ is irreducible.
+    \item \textbf{From (2) to (3):} An irreducible root system $\Phi$ has a base of simple roots $\Delta$. The Cartan matrix $A_{ij} = 2\frac{(\alpha_i, \alpha_j)}{(\alpha_i, \alpha_i)}$ for $\alpha_i, \alpha_j \in \Delta$ is encoded uniquely by a connected Dynkin diagram.
+    \item \textbf{From (3) to (1):} A connected Dynkin diagram defines a Cartan matrix, which in turn allows for the explicit reconstruction (via the Serre relations) of a unique finite-dimensional simple Lie algebra.
+\end{itemize}
+\end{theorem}
+We will be more precise on in the following discussion.
+
+Now we state without the proof the root space decomposition and provid an example to illustrate it.
+\begin{theorem}[Root Space Decomposition]
+Let $\mathfrak{g}$ be a finite-dimensional semisimple Lie algebra over an algebraically closed field of characteristic zero (e.g., $\mathbb{C}$). Let $\mathfrak{h}$ be a Cartan subalgebra of $\mathfrak{g}$.
+
+Then $\mathfrak{g}$ admits a direct sum decomposition into subspaces indexed by the roots of $\mathfrak{g}$ with respect to $\mathfrak{h}$:
+
+\[
+\mathfrak{g} = \mathfrak{h} \oplus \bigoplus_{\alpha \in \Phi} \mathfrak{g}_{\alpha}
+\]
+
+where
+\begin{itemize}
+    \item $\Phi \subset \mathfrak{h}^*$ is the \textbf{root system} of $\mathfrak{g}$ with respect to $\mathfrak{h}$, a finite set of non-zero linear functionals.
+    \item For each $\alpha \in \Phi$, the \textbf{root space} $\mathfrak{g}_{\alpha}$ is defined as
+    \[
+    \mathfrak{g}_{\alpha} = \{ x \in \mathfrak{g} \mid [h, x] = \alpha(h)x \ \text{for all } h \in \mathfrak{h} \}.
+    \]
+    \item Each root space $\mathfrak{g}_{\alpha}$ is one-dimensional.
+    \item $\mathfrak{h} = \mathfrak{g}_0$, the centralizer of $\mathfrak{h}$ in $\mathfrak{g}$.
+    \item The decomposition satisfies the bracket relations:
+    \[
+    [\mathfrak{g}_{\alpha}, \mathfrak{g}_{\beta}] \subset \mathfrak{g}_{\alpha+\beta} \quad \text{for all } \alpha, \beta \in \Phi \cup \{0\},
+    \]
+    with the convention that $\mathfrak{g}_{\gamma} = 0$ if $\gamma \notin \Phi \cup \{0\}$.
+\end{itemize}
+\end{theorem}
+\begin{remark}
+    although the statement is made for the semisimple lie algebra, we only care about the simple case. Anyway, since we have no intention to include the proof, so there is no actual harmfulness to state a more general form (hahaha).
+\end{remark}
+We will see later that the root system of the lie algebra copletely determine the lie algebra.
+To classify the simple lie algebra we only need to classify all the "root systems" and construct a lie algebra for every "root systems".
+Here are the definition of an abstract root system. (We can definitely checked that the root system of a lie algebra is indeed such an abstract lie algebra. )
+
+\begin{definition}[Root System]
+A finite set $\Phi$ of non-zero vectors in a Euclidean space $E$ (with inner product $(\cdot, \cdot)$) is called a \textbf{root system} if it satisfies the following axioms:
+
+\begin{enumerate}
+    \item \textbf{(Span)} $\Phi$ spans $E$.
+    \item \textbf{(Reducibility)} If $\alpha \in \Phi$, then the only scalar multiples of $\alpha$ in $\Phi$ are $\alpha$ and $-\alpha$.
+    \item \textbf{(Reflection invariance)} For every $\alpha, \beta \in \Phi$, the reflection of $\beta$ across the hyperplane perpendicular to $\alpha$ belongs to $\Phi$:
+    \[
+    \sigma_{\alpha}(\beta) := \beta - 2\frac{(\beta, \alpha)}{(\alpha, \alpha)}\alpha \in \Phi.
+    \]
+    \item \textbf{(Integrality condition)} For every $\alpha, \beta \in \Phi$, the Cartan number (or string coordinate)
+    \[
+    \langle \beta, \alpha \rangle := 2\frac{(\beta, \alpha)}{(\alpha, \alpha)}
+    \]
+    is an integer.
+\end{enumerate}
+
+The dimension of the space $E$ is called the \textbf{rank} of the root system.
+\end{definition}
+
+A root system is called \textbf{reduced} if it satisfies axiom (2) as stated. It is called \textbf{irreducible} if it cannot be partitioned into two non-empty orthogonal subsets.
+
+
+\section{lec7}
+Today we are going to introduce the representation of lie algebra.
+\begin{homework}
+    Classifying all the irreducible representations of $sl_2(\mathbb{C})$.
+\end{homework}
+
+\begin{theorem}[Classification of Irreducible $\mathfrak{sl}_2(\mathbb{C})$-Modules]
+    The set of isomorphism classes of finite-dimensional irreducible $\mathfrak{sl}_2(\mathbb{C})$-modules is in one-to-one correspondence with the set of non-negative integers $\mathbb{Z}_{\geq 0}$.
+    
+    Specifically, for every non-negative integer $n \in \mathbb{Z}_{\geq 0}$, there exists a unique (up to isomorphism) irreducible $\mathfrak{sl}_2(\mathbb{C})$-module, denoted $V_n$, with the following properties:
+    \begin{enumerate}
+        \item \textbf{Dimension:} $\dim(V_n) = n + 1$.
+        \item \textbf{Highest Weight:} $V_n$ contains a unique (up to scalar multiple) vector $v_n$ called the \textbf{highest weight vector}, satisfying
+        $$\rho(H) v_n = n v_n \quad \text{and} \quad \rho(E) v_n = 0$$
+        where $H = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ and $E = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ are basis elements of $\mathfrak{sl}_2(\mathbb{C})$, and $\rho$ is the representation map.
+        \item \textbf{Weight Spectrum:} The full set of eigenvalues (weights) of the operator $\rho(H)$ on $V_n$ is
+        $$\Lambda(V_n) = \{n, n-2, n-4, \dots, -(n-2), -n\}$$
+        with each weight space being one-dimensional.
+    \end{enumerate}
+\end{theorem}
+\begin{proof}
+    
+\end{proof}
+
+\section{Lec8}
+We start with a theorem that is not wirtteen in the book.
+\begin{theorem}
+    (Engel and Lie)
+    \begin{enumerate}
+        \item  $\g$ nilpotent, and  $\pi: \g \to gl(V)$ is a reprensentation, then there exist a basis such that $\pi(\g) \subseteq \text{upper strcitly triangle matrices}$
+        \item $\g$ solvlabe, and $\pi: \g \to gl(V)$ is a representation then there exist a baiss such that $\pi(\g) \subseteq \text{upper triangle matrices}$
+    \end{enumerate}
+   
+\end{theorem}
+
+\begin{theorem}[Highest Weight Theorem]
+   There is a one to one correspondence between irreducible representation of $\g$ and the \underline{dominant integral weights} 
+\end{theorem}
+
+\begin{homework*}
+Read the book from section 5.3-5.5.
+\end{homework*}
+
+\section{Lec9}
+
+\begin{definition}[Fundamental weights]
+    Let $\Phi$ be a root system with simple roots $\Delta = \{\alpha_1, \dots, \alpha_n\}$. 
+The \textbf{fundamental weights} $\{\omega_1, \dots, \omega_n\}$ are defined by:
+\[
+\langle \omega_i, \alpha_j^\vee \rangle = \delta_{ij}
+\]
+where $\alpha_j^\vee = \frac{2\alpha_j}{(\alpha_j, \alpha_j)}$ is the coroot and 
+$\delta_{ij}$ is the Kronecker delta.
+\end{definition}
+
+\begin{remark}
+    In Huang's book, root $\alpha \in \h^*$, weight of a representation is something in $\h$. But somehow we may blurred the space of $\h$ and $\h^*$ by saying root $alpha \in \h$ and we can express weight of a representation in terms of simple weights. Then the above definition would make more sense in thhi manner.
+\end{remark}
+
+\begin{definition}
+    We call the representation with the fundamental weights as its highest weight the fundamental representaiton.
+\end{definition}
+
+
+If these fundamental
+representations are known, then all the other irreducible finite-dimensional
+representations can be obtained as some submodules of the tensor products of
+these fundamental representations.
+
+\begin{remark}
+    Recall in the last semester, when we prove the do the classification for the irreducible representation for the $sl(3,\mathbb{C})$. We prove the highest weight theorem. One of the key point to prove this theorem is to construct the irreducible represention for the given highest weight. Recall given $(m_1,m_2)$ (it is expressed in the simple root basis, and we identify the root in $\h$ as $<\alpha,>$ in $\h^*$) a weight, we want to construct the representation with $(m_1.m_2)$ as its highest weight.
+
+    How can we do this? We start with the natural representation and note that natural representation and its dual has highest weight $(0,1)$ and $(1,0)$ , and then we construct the tensor product of this two with $m_1$ copies of the natural and $m_2$ copies of the dual, then we take the elements with the highest weight consider the smallest invariant subsspace contain this element $v_{m_1,m_2}$. 
+
+    In general it is also the procedure for proving the general case, we start with the fundamental weights and fundamental representation, all other irreducible representaion (Corresponds to a highest weight) is obtained from the similar procedure. 
+
+    Note that in the $sl(3,\mathbb{C})$ case the fundamental representaiton is obtained by natural represention and its dual, in general the fundamental representaiton is obtained by natural representaiton and its exterior powers except for a special case. 
+\end{remark}
+
+\begin{proposition}
+    All of the other fundamental representations can be obtained
+by considering the exterior powers of the natural representation except for the
+spin representations of $so(n)$.
+\end{proposition}
+Now we introduce the clifford algebra, because the clifford algebra give the spin representations of $so_(n)$ and hence gives the fundamental representation for $so_(n)$.
+\begin{definition}[Clifford algebra]
+    The clifford algebra :
+    $ C=C(V,Q)=\wedge^* V $ with $V=span\{e_1,\cdots, e_n\}$ and $Q$ is a quadratic forms, then the algebra is defined to be $e_i^2=-1, e_ie_j+e_je_i=0$.
+
+\end{definition}
+\begin{remark}
+    This is different from the exterior algebra, although as a vector space they are the same, but the y have different algebra. 
+\end{remark}
+
+\begin{example}
+    $cl(0)=\mathbb{R},cl(1)=\mathbb{C},cl(2)=\mathbb{H}$
+\end{example}
 \end{document}
