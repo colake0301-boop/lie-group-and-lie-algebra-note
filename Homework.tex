@@ -32,7 +32,7 @@
 \begin{document}
 
 \maketitle
-\section{Due 1}
+\section{Before Mid}
 \begin{problem}
    Prove that $\text{Isom}(\mathbb{R}^n) \cong O(n) \ltimes \mathbb{R}^n$.
 \end{problem}
@@ -78,7 +78,7 @@ Since $\varphi$ is a linear transformation that preserves the inner product, we 
     One can find presise definition for the semi-direct product.Anyway, the isometry group is the prototype for the definition of  semi-direct product.
 \end{note}
 
-
+\newpage
 \begin{problem}
 \vspace{-2.5em} % reduce extra space
 \begin{definition}
@@ -146,6 +146,7 @@ Let $\lambda_i$ be the eigenvalues of $\pi(g)$ on $V$ and $\lambda_j'$ be the ei
 \]
 \end{solution}
 
+\newpage
 \begin{problem}
   Let $(\pi, V)$ and $(\sigma, W)$ be two finite dimensional representations of $G$. Then
 \[
@@ -182,4 +183,293 @@ n_i = \langle \chi_V, \chi_i \rangle, \quad m_i = \langle \chi_W, \chi_i \rangle
 \]
 If $\chi_V = \chi_W$, then $n_i = m_i$ for all $i$, so $V \cong W$.
 \end{solution}
+
+\newpage
+\begin{problem}
+  Show that $sl(n,\mathbb{C})$ is a a simple lie algebra
+\end{problem}
+
+\begin{solution}
+  The Lie algebra $\mathfrak{sl}(n, \mathbb{C})$ is a non-trivial simple Lie algebra when $n \ge 2$. To prove this we suppose that $\mathfrak{t}$ is a nonzero ideal and take a nonzero element $A = (a_{ij}) \in \mathfrak{t}$. Denote by $E_{ij}$ ($i \neq j$) the elementary matrix with the $(i, j)$-th entry equal to 1 and elsewhere equal to 0. Suppose that $a_{ji} \neq 0$ for some $i \neq j$, then
+\begin{align*}
+    [[A, E_{ij}], E_{ij}] &= [AE_{ij} - E_{ij}A, E_{ij}] \\
+    &= -2E_{ij}AE_{ij} \\
+    &= -2a_{ji}E_{ij}
+\end{align*}
+because $E_{ij}E_{ij}=0$ for $i \neq j$. If all the $a_{ij}=0$ for $i \neq j$, then $A$ is a diagonal matrix
+\[
+A = \begin{pmatrix}
+\lambda_1 & & 0 \\
+& \ddots & \\
+0 & & \lambda_n
+\end{pmatrix}
+\]
+with $\lambda_1 + \dots + \lambda_n = 0$ and
+\[
+[A, E_{ij}] = (\lambda_i - \lambda_j)E_{ij}.
+\]
+Hence $\mathfrak{t}$ contains some elementary matrix $E_{ij}$. By further bracketing by $E_{ij}$'s, we see that $\mathfrak{t}$ contains all the elements in $\mathfrak{sl}(n, \mathbb{C})$.
+
+\paragraph{Generating the full basis from a single element:}
+The final step is to show that if a non-zero ideal $\mathfrak{t}$ contains a single off-diagonal elementary matrix $E_{ij}$, it must contain all of $\mathfrak{sl}(n, \mathbb{C})$. This works because $\mathfrak{t}$ is closed under bracketing with \emph{any} element of $\mathfrak{sl}(n, \mathbb{C})$.
+
+\begin{enumerate}
+    \item \textbf{Generating all off-diagonal matrices:} We can generate any other off-diagonal matrix $E_{kl}$ from $E_{ij} \in \mathfrak{t}$ by using the commutator relation $[E_{ab}, E_{cd}] = \delta_{bc}E_{ad} - \delta_{da}E_{cb}$. For example, for any $k \neq i,j$:
+    \begin{itemize}
+        \item Change the second index: $[E_{ij}, E_{jk}] = E_{ik}$. Since $E_{ij} \in \mathfrak{t}$, the result $E_{ik}$ must also be in $\mathfrak{t}$.
+        \item Change the first index: $[E_{ki}, E_{ij}] = E_{kj}$. Since $E_{ij} \in \mathfrak{t}$, the result $E_{kj}$ must also be in $\mathfrak{t}$.
+    \end{itemize}
+    By repeatedly applying these operations, we can show that $\mathfrak{t}$ contains all off-diagonal matrices $E_{kl}$ (where $k \neq l$).
+
+    \item \textbf{Generating all diagonal matrices:} Since $\mathfrak{t}$ contains all off-diagonal matrices, it must contain both $E_{ij}$ and its "transpose" $E_{ji}$ for any $i \neq j$. Their bracket is also in $\mathfrak{t}$:
+    \[ [E_{ij}, E_{ji}] = E_{ii} - E_{jj} \]
+    These elements, for all pairs $i \neq j$, form a basis for the entire subspace of traceless diagonal matrices.
+\end{enumerate}
+Since $\mathfrak{t}$ contains a full basis for $\mathfrak{sl}(n, \mathbb{C})$ (all off-diagonal matrices and all traceless diagonal matrices), it follows that $\mathfrak{t} = \mathfrak{sl}(n, \mathbb{C})$. This completes the proof.
+\end{solution}
+
+\newpage
+\begin{problem}
+  Classify all the irreducible finite-dimensional representation of $sl(2,C)$
+\end{problem}
+
+\begin{solution}
+Take the standard basis for $\mathfrak{sl}(2, \mathbb{C})$:
+  \[
+  X = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \quad
+  h = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \quad
+  y = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}.
+  \]
+  They satisfy the commutation relations:
+  \[
+  [h, X] = 2X, \quad [h, y] = -2y, \quad [X, y] = h.
+  \]
+  Let $(\rho, V)$ be a finite-dimensional irreducible representation of $\mathfrak{sl}(2, \mathbb{C})$. Since we are over $\mathbb{C}$, $\rho(h)$ must have at least one eigenvalue, say $\lambda$. Let $v$ be a corresponding eigenvector: $h \cdot v = \lambda v$.
+
+  \noindent\textbf{Claim:}
+  \begin{enumerate}
+      \item $X \cdot v$ is an eigenvector of $h$ with eigenvalue $\lambda + 2$.
+      \item $y \cdot v$ is an eigenvector of $h$ with eigenvalue $\lambda - 2$.
+  \end{enumerate}
+  
+  \noindent\textbf{Proof of Claim:}
+  \begin{align*}
+  h \cdot (X \cdot v) &= ([h, X] + Xh) \cdot v \tag{from $hX = [h,X] + Xh$} \\
+  &= (2X + Xh) \cdot v \\
+  &= 2X \cdot v + X(h \cdot v) = 2X \cdot v + X(\lambda v) \\
+  &= (\lambda + 2)(X \cdot v).
+  \end{align*}
+  Similarly,
+  \begin{align*}
+  h \cdot (y \cdot v) &= ([h, y] + yh) \cdot v \\
+  &= (-2y + yh) \cdot v \\
+  &= -2y \cdot v + y(h \cdot v) = -2y \cdot v + y(\lambda v) \\
+  &= (\lambda - 2)(y \cdot v).
+  \end{align*}
+  
+  Since $V$ is finite-dimensional, and $X$ repeatedly raises the eigenvalue, there must exist a "highest weight vector" $v_0 \neq 0$ with eigenvalue $\lambda$ such that $X \cdot v_0 = 0$.
+  
+  Now, define a sequence of vectors based on $v_0$:
+  \[
+  v_{-1} = 0, \quad v_k = \frac{1}{k!} y^k \cdot v_0 \quad \text{for } k \ge 0.
+  \]
+  We can prove the following relations by induction:
+  \begin{enumerate}
+      \item[(i)] $h \cdot v_k = (\lambda - 2k) v_k$
+      \item[(ii)] $y \cdot v_k = (k+1) v_{k+1}$
+      \item[(iii)] $X \cdot v_k = (\lambda - k + 1) v_{k-1}$
+  \end{enumerate}
+  
+  Relations (i) and (ii) are straightforward. For (iii), we use induction:
+  \begin{align*}
+  X \cdot v_k &= X \cdot \left( \frac{1}{k} y \cdot v_{k-1} \right) \tag{from (ii)} \\
+  &= \frac{1}{k} (Xy) \cdot v_{k-1} \\
+  &= \frac{1}{k} ([X, y] + yX) \cdot v_{k-1} \\
+  &= \frac{1}{k} (h \cdot v_{k-1} + y \cdot (X \cdot v_{k-1})) \\
+  &= \frac{1}{k} (h \cdot v_{k-1} + y \cdot (\lambda - (k-1) + 1) v_{k-2}) \tag{by induction hypothesis for (iii)} \\
+  &= \frac{1}{k} ( (\lambda - 2(k-1)) v_{k-1} + (\lambda - k + 2) (y \cdot v_{k-2}) ) \tag{by (i)} \\
+  &= \frac{1}{k} ( (\lambda - 2k + 2) v_{k-1} + (\lambda - k + 2) (k-1) v_{k-1} ) \tag{by (ii)} \\
+  &= \frac{1}{k} (\lambda - 2k + 2 + \lambda k - \lambda - k^2 + k + 2k - 2) v_{k-1} \\
+  &= \frac{1}{k} (k\lambda - k^2 + k) v_{k-1} \\
+  &= (\lambda - k + 1) v_{k-1}.
+  \end{align*}
+  
+  The subspace $W = \text{span}\{v_0, v_1, v_2, \dots\}$ is invariant under $h, y, X$. Since $V$ is irreducible, we must have $V = W$.
+  
+  Since $V$ is finite-dimensional, the sequence of non-zero vectors $v_k$ must terminate. Let $n$ be the largest integer such that $v_n \neq 0$. Then $v_{n+1} = 0$.
+  
+  We apply relation (iii) to $v_{n+1}$:
+  \[
+  0 = X \cdot v_{n+1} = (\lambda - (n+1) + 1) v_n = (\lambda - n) v_n.
+  \]
+  Since $v_n \neq 0$, we must have $\lambda - n = 0$, which means $\lambda = n$.
+  
+  Thus, the highest weight $\lambda$ must be a non-negative integer $n$. The representation $V$ is $(n+1)$-dimensional with a basis of weight vectors $\{v_0, v_1, \dots, v_n\}$, and the weight spaces are one-dimensional, decomposing as $V = V_n \oplus V_{n-2} \oplus \dots \oplus V_{-n}$.
+\end{solution}
+
+\begin{note}
+In fact, we only prove that every irreducible representation should take this form, but we have not yet constructed such a irreducible represention for each highest weight. Here are the constructuions.
+
+\paragraph{Construction for Existence:}
+  We must now formally construct such a representation for each non-negative integer $n$.
+  Let $V = \mathbb{C}^2$ be the standard (defining) representation of $\mathfrak{sl}(2, \mathbb{C})$ with basis $\{e_1, e_2\}$, where $h \cdot e_1 = e_1$, $h \cdot e_2 = -e_2$, $X \cdot e_1 = 0$, $X \cdot e_2 = e_1$, $y \cdot e_1 = e_2$, and $y \cdot e_2 = 0$.
+  
+  Consider the $n$-th tensor power $V^{\otimes n} = V \otimes V \otimes \dots \otimes V$. The action of $\mathfrak{sl}(2, \mathbb{C})$ is extended to $V^{\otimes n}$ by the Leibniz rule (as a derivation). For any $g \in \mathfrak{sl}(2, \mathbb{C})$:
+  \[
+  g \cdot (w_1 \otimes \dots \otimes w_n) = \sum_{i=1}^n (w_1 \otimes \dots \otimes g \cdot w_i \otimes \dots \otimes w_n).
+  \]
+  The symmetric group $S_n$ acts on $V^{\otimes n}$ by permuting the factors:
+  \[
+  \sigma \cdot (w_1 \otimes \dots \otimes w_n) = (w_{\sigma^{-1}(1)} \otimes \dots \otimes w_{\sigma^{-1}(n)}).
+  \]
+  Let $W$ be the subspace of $V^{\otimes n}$ spanned by all elements of the form $v - \sigma \cdot v$ for $v \in V^{\otimes n}$ and $\sigma \in S_n$. The $n$-th symmetric power is defined as the quotient space:
+  \[
+  \text{Sym}^n(V) = V^{\otimes n} / W.
+  \]
+  The action of $\mathfrak{sl}(2, \mathbb{C})$ commutes with the action of $S_n$, which implies that $W$ is a subrepresentation. Therefore, the action of $\mathfrak{sl}(2, \mathbb{C})$ on $V^{\otimes n}$ descends to a well-defined action on the quotient $\text{Sym}^n(V)$. We denote the equivalence class of $w_1 \otimes \dots \otimes w_n$ as $w_1 \cdots w_n$.
+  
+  We must show that $\text{Sym}^n(V)$ is the irreducible representation with highest weight $n$. Let $v_0 = e_1^{\otimes n} + W = e_1 \cdots e_1$. This vector is non-zero in $\text{Sym}^n(V)$.
+  
+  We check that $v_0$ is a highest weight vector:
+  \begin{enumerate}
+      \item \textbf{Action of $h$:}
+      \begin{align*}
+      h \cdot v_0 &= \sum_{i=1}^n (e_1 \otimes \dots \otimes h \cdot e_i \otimes \dots \otimes e_1) + W \\
+      &= \sum_{i=1}^n (e_1 \otimes \dots \otimes e_1 \otimes \dots \otimes e_1) + W \\
+      &= n (e_1^{\otimes n}) + W = n v_0.
+      \end{align*}
+      
+      \item \textbf{Action of $X$:}
+      \begin{align*}
+      X \cdot v_0 &= \sum_{i=1}^n (e_1 \otimes \dots \otimes X \cdot e_i \otimes \dots \otimes e_1) + W \\
+      &= \sum_{i=1}^n (e_1 \otimes \dots \otimes 0 \otimes \dots \otimes e_1) + W \\
+      &= 0 + W = 0.
+      \end{align*}
+  \end{enumerate}
+  Thus, $v_0$ is a highest weight vector with weight $\lambda = n$. By the (previously proven) general theory, $v_0$ generates an irreducible subrepresentation $U \subseteq \text{Sym}^n(V)$ of dimension $n+1$.
+  
+  The space $\text{Sym}^n(V)$ has a basis given by the vectors $e_1^k e_2^{n-k}$ for $k = 0, \dots, n$. The dimension of $\text{Sym}^n(V)$ is therefore $n+1$. Since $U \subseteq \text{Sym}^n(V)$ and $\dim(U) = \dim(\text{Sym}^n(V)) = n+1$, we must have $U = \text{Sym}^n(V)$.
+  
+  Therefore, $\text{Sym}^n(V)$ is itself the unique irreducible representation of dimension $n+1$.
+  
+  \paragraph{Conclusion:}
+  The analysis of an arbitrary irreducible finite-dimensional representation $V$ showed it must be generated by a highest weight vector $v_0$ whose weight $\lambda = n$ is a non-negative integer, and $V$ has dimension $n+1$.
+  
+  Conversely, the formal construction of $V_n = \text{Sym}^n(\mathbb{C}^2)$ demonstrates that for every non-negative integer $n$, such a representation exists, is irreducible, and has dimension $n+1$.
+  
+  Thus, the set of all finite-dimensional irreducible representations of $\mathfrak{sl}(2, \mathbb{C})$ are, up to isomorphism, precisely the representations $V_n = \text{Sym}^n(\mathbb{C}^2)$ for $n = 0, 1, 2, \dots$.
+\end{note}
+\newpage
+\section{After Mid}
+\begin{problem}
+  Show that $GL(n,\mathbb{R})$ is a Lie group (That is, to show it is a manifold with multiplication and inverse map is smooth)
+\end{problem}
+\begin{solution}
+  $f: GL(n, \mathbb{R})$ is obviously a group. To show that it is a Lie group, it suffices to show:
+  \begin{enumerate}
+      \item[1] $GL(n, \mathbb{R})$ is a smooth manifold.
+      \item[2] $\mu: GL(n, \mathbb{R}) \times GL(n, \mathbb{R}) \longrightarrow GL(n, \mathbb{R})$, $(A, B) \rightarrow AB$ is smooth.
+      \item[3] $i: GL(n, \mathbb{R}) \rightarrow GL(n, \mathbb{R})$, $A \rightarrow A^{-1}$ is smooth.
+  \end{enumerate}
+  
+  \noindent\textbf{For 1:}
+  Since $GL(n, \mathbb{R}) = \{A \in \mathcal{M}_{n \times n}(\mathbb{R}) : \det A \neq 0\} \subseteq \mathbb{R}^{n^2}$ is an open set of $\mathbb{R}^{n^2}$ (a smooth manifold), then $GL(n, \mathbb{R})$ is a smooth manifold with the differentiable structure inherited from $\mathbb{R}^{n^2}$.
+  
+  \noindent\textbf{For 2:}
+  $\mu: GL(n, \mathbb{R}) \times GL(n, \mathbb{R}) \rightarrow GL(n, \mathbb{R})$, $(A, B) \rightarrow AB$.
+  Componentwise we have $\mu = \{\mu_{ij}\}_{1 \le i, j \le n}$.
+  \[
+  \mu_{ij}(A, B) = \sum_{k=1}^{n} a_{ik} b_{kj}
+  \]
+  with $\mu_{ij}$ smooth with respect to its entries $\{a_{mn}\}$ and $\{b_{kl}\}$.
+  Hence $\mu$ is a smooth map from $GL(n, \mathbb{R}) \times GL(n, \mathbb{R}) \rightarrow GL(n, \mathbb{R})$.
+  
+  \noindent\textbf{For 3:}
+  $i: GL(n, \mathbb{R}) \longrightarrow GL(n, \mathbb{R})$, $A \rightarrow A^{-1}$.
+  \[
+  A^{-1} = \frac{1}{\det A} A^*
+  \]
+  where $A^*$ is the adjugate matrix. Similarly we have $i$ is also a smooth map.
+\end{solution}
+
+\begin{note}
+  In fact, it suffices to check $i$ is cts.
+\end{note}
+
+\newpage
+\begin{problem}
+  Show that the Lie algebra of $GL(n,\mathbb{R})$ is $M_n(\mathbb{R})$, with the Lie bracket is a the bracket for matrix.
+\end{problem}
+\begin{solution}
+  Recall the Lie algebra of a Lie Group $G$ is the set of left-invariant vector fields. A vector field $X$ on $G$ is called Left-invariant if
+  \[
+  (dL_a)(X_b) = X_{ab} \quad \forall a, b \in G.
+  \]
+  Now we want to compute the Lie algebra of the Lie group $GL(n, \mathbb{R})$ and its Lie bracket $[ , ]$.
+  
+  First, Note that $GL(n, \mathbb{R}) \underset{\text{open}}{\subseteq} \mathbb{R}^{n^2}$. $T_{I_n} GL(n, \mathbb{R})$ is just isomorphic to $T_{I_n} \mathbb{R}^{n^2} = M_{n \times n}(\mathbb{R})$.
+  
+  To compute the Lie bracket operation, take any $A = (A_{ij})_{n \times n} \in \mathfrak{gl}(n, \mathbb{R})$. and denote the coordinate chart for $GL(n, \mathbb{R})$ as $\{x^{ij}\}$.
+  
+  Then $A = \sum A_{ij} \frac{\partial}{\partial x^{ij}} \in T_{I_n} GL(n, \mathbb{R})$.
+  
+  Now we consider the left-invariant vector field $\tilde{A}$ generated. At the point $X \in GL(n, \mathbb{R})$, the vector field has values:
+  \[
+  \tilde{A}(X) = dL_X \left(\sum A_{ij} \frac{\partial}{\partial x^{ij}}\right) = \sum_{i,j,k} x^{ik} A_{kj} \frac{\partial}{\partial x^{ij}}
+  \]
+  Similarly, for any other $B = \sum B_{ij} \frac{\partial}{\partial x^{ij}}$, consider the Left-invariant vector field $\tilde{B}$, and
+  \[
+  \tilde{B}(X) = \sum_{p,v,q} x^{pq} B_{qv} \frac{\partial}{\partial x^{pv}}
+  \]
+  Now by definition,
+  \begin{align*}
+      [A, B]_I &= [\tilde{A}, \tilde{B}]_I \quad (\text{where } \tilde{A}, \tilde{B} \text{ as vector fields}) \\
+      &= \left[ \sum x^{ik} A_{kj} \frac{\partial}{\partial x^{ij}}, \sum x^{pq} B_{qv} \frac{\partial}{\partial x^{pv}} \right]_I \\
+      &= \sum_{i,j,r} (A_{ir} B_{rj} - B_{ir} A_{rj}) \frac{\partial}{\partial x^{ij}} \quad (\text{at } X=I)
+  \end{align*}
+  This corresponds to the tangent vector $AB - BA$.
+\end{solution}
+
+\begin{note}
+  We define the Lie algebra of $G$ to be $T_e G$, and define its Lie bracket structure by identifying it to Left-invariant Vector Fields. But there is one thing to check, in order that the Lie bracket is well-defined, that is to check: If $X, Y$ are left-invariant vector fields, then $[X, Y]$ is also Left-invariant.
+  
+  \noindent\textbf{Proof of statement:}
+  Suppose $X, Y$ are left-invariant vector fields on $G$. We show $[X, Y]$ is left-invariant. That is, we want to show
+  \[
+  [X, Y]_{ab} = (dL_a) ([X, Y]_b).
+  \]
+  To prove this we need to show $\forall f \in C^{\infty}(G)$,
+  \[
+  [X, Y]_{ab}(f) = [dL_a([X, Y]_b)](f)
+  \]
+  
+  \noindent\textbf{LHS:}
+  \begin{align*}
+      [XY - YX]_{ab}(f) &= (XY)_{ab}(f) - (YX)_{ab}(f) \\
+      &= X_{ab}(Yf) - Y_{ab}(Xf) \\
+      &= dL_a(X_b)(Yf) - dL_a(Y_b)(Xf) \quad (\text{by left-invariance}) \\
+      &= X_b(Yf \circ L_a) - Y_b(Xf \circ L_a)
+  \end{align*}
+  
+  \noindent\textbf{RHS:}
+  \begin{align*}
+      [dL_a([X, Y]_b)](f) &= dL_a(XY)_b(f) - dL_a(YX)_b(f) \\
+      &= (XY)_b(f \circ L_a) - (YX)_b(f \circ L_a) \\
+      &= X_b(Y(f \circ L_a)) - Y_b(X(f \circ L_a))
+  \end{align*}
+  
+  It suffices to show the \textbf{Claim:} $Y(f \circ L_a) = Yf \circ L_a$.
+  
+  \noindent\textbf{Proof of claim:}
+  Both sides are smooth functions. To show they are the same, it suffices to show they are the same at every single point $g \in G$.
+  \[
+\begin{aligned}
+Y(f \circ L_a)(g) &= Y_g(f \circ L_a) \\
+&= (dL_a)_g(Y_g)(f) \\
+&= Y_{ag}(f) \\
+&= (Yf)(ag) = Yf \circ L_a(g)
+\end{aligned}
+\]
+  Therefore, LHS = RHS, and $[X, Y]$ is left-invariant.
+\end{note}
 \end{document}

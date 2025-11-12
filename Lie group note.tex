@@ -594,4 +594,86 @@ Now we introduce the clifford algebra, because the clifford algebra give the spi
 \begin{example}
     $cl(0)=\mathbb{R},cl(1)=\mathbb{C},cl(2)=\mathbb{H}$
 \end{example}
+
+\section{Lec10}
+
+Today we are start our learnig of lie groups.
+\begin{definition}
+A Lie group is a manifold also a group with the multiplication and inverse map smooth.
+\end{definition}
+\begin{definition}
+    Lie algebra of a Lie group is the left invariant vector field. With Lie bracket defined by the commutator.
+\end{definition}
+
+\begin{remark}
+    Lie algebra can be also thought of as the tangent plane at the identity, but the problem with this point of view is that we ae not able to defiend the bracket.
+\end{remark}
+
+\begin{homework}
+    $GL(n,\mathbb{R})$ is a Lie group
+\end{homework}
+
+\begin{theorem}
+    A closed subgroup of a Lie group is a Lie group.
+\end{theorem}
+
+\begin{remark}
+    The above theorem is not a direct corollary of the manifold theory. It in fact highly depends on the additional group structure. The proof should be involved with exponential map, which only occurs in the lie group literature.
+\end{remark}
+
+\begin{homework}
+    Show that the Lie algebra of $GL(n,\mathbb{R})$ is $gl(n,\mathbb{R})$ amd the bracket is the commutator for the matrix.
+\end{homework}
+
+\section{Lec11}
+Today we are going to talk about the exponential map and one parameter subgroup.
+
+\begin{example}
+    For the Lie group $GL(n,\mathbb{R})$, we have the exponential map is $A \to e^{A}$ with $e^{A}=I+A+\frac{A^2}{2}+\cdots $
+\end{example}
+
+For a Riemannian manifold, we have a exponential map defined using the geodesics flow. For lie group, starting from the tangent vector of the identity, we immediately have a left invariant vector field and also an integral curve, then we can define the exp in the same way.
+
+But here we first introduce the one parameter subgroup.
+
+\begin{definition}
+    One parameter subgroup of a Lie algebra is a homomorphism $\phi:\mathbb{R} \to  G$.
+\end{definition}
+
+\begin{proposition}
+    There exists only one parameter subgroup $\phi$ with $\phi^{'}=X$ for X a tangent vector. 
+\end{proposition}
+
+\begin{definition}
+    Then we can define the exponential map using the one parameter subgroup $e^X=\phi_{X}(t)$
+\end{definition}
+
+\begin{homework*}
+    Find centers of G=$GL(n,\mathbb{R}),O(n),U(n),Sp(n,2\mathbb{R})$
+\end{homework*}
+
+
+
+\section{lec12}
+
+\begin{theorem}
+    G connected compact lie group, T is the maximal torus, then \[G=\cup gTg^{-1}\]
+\end{theorem}
+We do not prove this theorem, but we leave an example as an exercise.
+\begin{homework}
+    U(n) contains T the diagonal.
+\end{homework}
+
+\begin{theorem}(Cartan Weyl)
+    Let $\mathfrak{g}$ be a complex semisimple Lie algebra. There is a one-to-one correspondence between the set of (isomorphism classes of) finite-dimensional irreducible representations of $\mathfrak{g}$ and the set of dominant integral weights.
+
+More precisely:
+\begin{enumerate}
+    \item \textbf{(Existence)} For every dominant integral weight $\lambda$, there exists a finite-dimensional irreducible representation $V_\lambda$ with highest weight $\lambda$.
+
+    \item \textbf{(Uniqueness of Representation)} If $V$ and $W$ are two finite-dimensional irreducible representations with the same highest weight $\lambda$, then $V \cong W$ (they are isomorphic).
+
+    \item \textbf{(Uniqueness of Highest Weight)} Every finite-dimensional irreducible representation $V$ has a unique highest weight $\lambda$, and this weight $\lambda$ is necessarily dominant and integral.
+\end{enumerate}
+\end{theorem}
 \end{document}
